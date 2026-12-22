@@ -274,6 +274,7 @@ impl ApplicationHandler for App {
         }
 
         // Grab or release the cursor before the tick consumes mouse input.
+        platform::gamepad::poll();
         platform::update_grab();
 
         if !self.doom_initialized {
@@ -332,6 +333,7 @@ fn main() {
     let explicit_config = platform::mw2config_arg();
     let (config, _) = room::dmw::config::DmwConfig::load(explicit_config.as_deref());
     platform::configure_input(&config.input);
+    platform::gamepad::init(&config.gamepad);
 
     let event_loop = EventLoop::new().expect("failed to create event loop");
 

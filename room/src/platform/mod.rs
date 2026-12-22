@@ -26,6 +26,7 @@
 //! This design is an intentional *functional approximation* of the original
 //! C globals, to be refactored towards idiomatic Rust in future iterations.
 
+pub mod gamepad;
 pub mod keys;
 
 use std::cell::{Cell, RefCell};
@@ -241,6 +242,7 @@ pub(crate) fn on_focus(focused: bool) {
     CAPTURE.with_borrow_mut(|c| c.focused = focused);
     if !focused {
         release_grab();
+        gamepad::release_all();
     }
 }
 

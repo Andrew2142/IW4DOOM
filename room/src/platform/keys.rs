@@ -52,6 +52,8 @@ pub fn to_doom_key(code: KeyCode) -> Option<u8> {
         KeyCode::Backspace => KEY_BACKSPACE,
         KeyCode::Tab => KEY_TAB,
         KeyCode::Pause => KEY_PAUSE,
+        KeyCode::BracketLeft => b'[',
+        KeyCode::BracketRight => b']',
         // Map winit physical key codes to lower-case ASCII.
         KeyCode::KeyA => b'a',
         KeyCode::KeyB => b'b',

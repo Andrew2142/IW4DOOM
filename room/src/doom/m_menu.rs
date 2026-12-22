@@ -247,7 +247,7 @@ static mut messy: c_int = 0;
 /// Value of `menuactive` saved when a modal message was opened, restored on dismissal.
 static mut messageLastMenuActive: c_int = 0;
 /// Non-zero when the modal message requires a y/n or specific key response.
-static mut messageNeedsInput: c_int = 0;
+pub static mut messageNeedsInput: c_int = 0;
 /// Callback invoked with the key code when the modal message is dismissed.
 static mut messageRoutine: Option<extern "C" fn(c_int)> = None;
 

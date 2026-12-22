@@ -128,7 +128,7 @@ thread_local! {
 }
 
 /// Zoom scale for the console player from `PLAYER_EXT`.
-fn console_zoom_q16() -> i64 {
+pub fn console_zoom_q16() -> i64 {
     // SAFETY: single-threaded engine; `consoleplayer` is a valid index into `PLAYER_EXT`
     // (checked) and the read does not outlive this expression.
     let zoom = unsafe {
@@ -323,7 +323,7 @@ pub(crate) fn on_ticcmd_copied(player_index: c_int) {
 }
 
 /// `true` when mouse Y should drive pitch instead of forward/back movement.
-pub(crate) fn mouse_look_active() -> bool {
+pub fn mouse_look_active() -> bool {
     // SAFETY: plain int written at startup/config load on the main thread.
     mode::level_active() && unsafe { mc::mouse_dmw_look } != 0
 }
@@ -353,6 +353,13 @@ pub(crate) fn apply_bindings(cfg: &crate::dmw::config::InputCfg) {
         mc::key_dmw_melee = cfg.key_dmw_melee.0;
         mc::mouseb_dmw_melee = cfg.mouseb_dmw_melee;
         mc::key_dmw_swap = cfg.key_dmw_swap.0;
+        // Weapon cycling has no default in Doom; give it [ and ] (also the gamepad's LB/RB).
+        if mc::key_prevweapon == 0 {
+            mc::key_prevweapon = c_int::from(b'[');
+        }
+        if mc::key_nextweapon == 0 {
+            mc::key_nextweapon = c_int::from(b']');
+        }
         mc::mouse_dmw_look = c_int::from(cfg.mouse_dmw_look);
         mc::mouse_dmw_invert = c_int::from(cfg.mouse_dmw_invert);
         mc::mouse_dmw_pitch_sens = cfg.mouse_dmw_pitch_sens;

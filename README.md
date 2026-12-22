@@ -97,19 +97,23 @@ Need more detail? See the [full install guide](docs/INSTALL.md).
 
 ## Controls
 
-| Action | Default |
-| --- | --- |
-| Move | W A S D |
-| Look | Mouse |
-| Fire | Left mouse button, Ctrl |
-| Aim down sights | Right mouse button |
-| Use (doors, switches) | F |
-| Reload | R |
-| Sprint / hold breath while aiming | Shift |
-| Melee | V, mouse 4 |
-| Last weapon | Q |
-| Weapons | 1-7, mouse wheel |
-| Turn | Left / right arrow |
+| Action | Keyboard / mouse | Controller (ROG Ally, Xbox, Steam Deck) |
+| --- | --- | --- |
+| Move | W A S D | Left stick |
+| Look | Mouse | Right stick |
+| Fire | Left mouse button, Ctrl | RT |
+| Aim down sights | Right mouse button | LT |
+| Use (doors, switches) | F | A |
+| Reload | R | X |
+| Sprint / hold breath while aiming | Shift | L3 |
+| Melee | V, mouse 4 | B, R3 |
+| Last weapon | Q | Y |
+| Weapons | 1-7, [ and ], mouse wheel | LB / RB |
+| Turn | Left / right arrow | D-pad left / right |
+| Automap | Tab | View |
+| Menu | Esc | Menu (A select, B back, d-pad or left stick to move) |
+
+On the ROG Ally, put the built-in controller in Gamepad mode (Armoury Crate / Command Center); it then reports as an XInput pad. Look speed and acceleration match MW2's default controller settings; sensitivity, deadzone and inversion are in the `[gamepad]` section of `iw4doom.toml`.
 
 Rebind them in `iw4doom.toml` (copy `iw4doom.example.toml`, which lists every setting at its default). The game reads `./iw4doom.toml`, then `~/.config/iw4doom/iw4doom.toml` on Linux or `%APPDATA%\iw4doom\iw4doom.toml` on Windows.
 

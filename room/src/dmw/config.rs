@@ -48,6 +48,8 @@ pub struct DmwConfig {
     pub render: RenderCfg,
     /// `[input]`.
     pub input: InputCfg,
+    /// `[gamepad]`.
+    pub gamepad: GamepadCfg,
     /// `[audio]`.
     pub audio: AudioCfg,
     /// `[hud]`.
@@ -501,6 +503,41 @@ impl<'de> Deserialize<'de> for KeyBind {
     }
 }
 
+/// `[gamepad]`: XInput-style controllers (ROG Ally, Steam Deck, Xbox pads).
+///
+/// Buttons are fixed (see `iw4doom.example.toml`); they press the `[input]` keys, so rebinding
+/// a key there moves the pad button with it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GamepadCfg {
+    /// Read controllers at all.
+    pub enabled: bool,
+    /// Look sensitivity, a multiplier on MW2's default controller turn rates (1.0 = MW2's
+    /// default "medium": 260°/s yaw and 90°/s pitch from the hip, 90°/s and 55°/s aiming).
+    pub sensitivity: f32,
+    /// MW2 turn acceleration: holding the stick over ramps the turn up instead of snapping.
+    pub acceleration: bool,
+    /// Invert right-stick vertical look.
+    pub invert_y: bool,
+    /// Stick deadzone (0.0 to 0.9).
+    pub deadzone: f32,
+    /// Trigger press threshold (0.05 to 0.95).
+    pub trigger_threshold: f32,
+}
+
+impl Default for GamepadCfg {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            sensitivity: 1.0,
+            acceleration: true,
+            invert_y: false,
+            deadzone: 0.15,
+            trigger_threshold: 0.3,
+        }
+    }
+}
+
 /// `[audio]`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -677,6 +714,17 @@ impl DmwConfig {
             warn!(target: TARGET, "input.mouse_dmw_pitch_sens {sens} out of range 0..=50, clamped to {clamped}");
             inp.mouse_dmw_pitch_sens = clamped;
         }
+        let gd = &defaults.gamepad;
+        let g = &mut self.gamepad;
+        clamp_f32("gamepad.sensitivity", &mut g.sensitivity, 0.1, 5.0, gd.sensitivity);
+        clamp_f32("gamepad.deadzone", &mut g.deadzone, 0.0, 0.9, gd.deadzone);
+        clamp_f32(
+            "gamepad.trigger_threshold",
+            &mut g.trigger_threshold,
+            0.05,
+            0.95,
+            gd.trigger_threshold,
+        );
         let channels = self.audio.channels;
         let clamped = channels.clamp(1, 16);
         if clamped != channels {
