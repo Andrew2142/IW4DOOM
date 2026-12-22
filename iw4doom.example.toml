@@ -107,6 +107,26 @@ mouse_dmw_invert = false
 # Pitch sensitivity, same scale as Doom's mouse sensitivity (0 to 50).
 mouse_dmw_pitch_sens = 5
 
+[gamepad]
+# XInput-style controllers: ROG Ally / Ally X (Gamepad mode), Steam Deck, Xbox pads.
+# Layout: left stick move, right stick look, RT fire, LT aim down sights, A use, X reload,
+# B melee, Y last weapon, LB / RB previous / next weapon, L3 sprint (hold breath while aiming),
+# R3 melee, View automap, Menu opens the menu. In menus: d-pad or left stick moves, A selects,
+# B goes back.
+enabled = true
+# Look sensitivity (0.1 to 5.0), a multiplier on MW2's default controller turn rates:
+# 1.0 = MW2's default (260 deg/s yaw, 90 deg/s pitch from the hip; 90 / 55 deg/s aiming).
+# Independent of the Doom menu's mouse sensitivity.
+sensitivity = 1.0
+# MW2 turn acceleration: a fully held stick ramps up to full turn speed.
+acceleration = true
+# Invert right-stick vertical look.
+invert_y = false
+# Stick deadzone (0.0 to 0.9).
+deadzone = 0.15
+# Trigger press threshold (0.05 to 0.95).
+trigger_threshold = 0.3
+
 [audio]
 # Volume multiplier for MW2 weapon sounds (0.0 to 10.0).
 mw2_volume = 1.0
